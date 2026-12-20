@@ -3425,7 +3425,7 @@ namespace LuaPlayer
 
         player->GetSpellHistory()->ResetCooldowns([category](SpellHistory::CooldownStorageType::iterator itr) -> bool
         {
-            SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first);
+            SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(itr->first.SpellId);
             return itr->second.CategoryId == category || (spellInfo && spellInfo->GetCategory() == category);
         }, update);
         return 0;

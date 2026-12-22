@@ -2270,9 +2270,7 @@ namespace LuaPlayer
     {
         Unit* summoner = ALE::CHECKOBJ<Unit>(L, 2);
 
-        float x, y, z;
-        summoner->GetPosition(x,y,z);
-        player->SetSummonPoint(summoner->GetMapId(), x, y, z);
+        player->SetSummonPoint(summoner);
 
         WorldPacket data(SMSG_SUMMON_REQUEST, 8 + 4 + 4);
         data << summoner->GET_GUID();

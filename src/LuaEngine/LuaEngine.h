@@ -11,6 +11,7 @@
 #include "SharedDefines.h"
 #include "DBCEnums.h"
 
+#include "Battleground.h"
 #include "Group.h"
 #include "Item.h"
 #include "Chat.h"

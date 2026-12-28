@@ -71,7 +71,8 @@ namespace LuaPlayer
         CriteriaProgress* progress = player->GetAchievementMgr()->GetCriteriaProgress(criteria);
         if (progress)
         {
-            ALE::Push(L, progress->counter);
+            // the counter can be 64-bit, and ALE::Push turns a 64-bit value into an object instead of a number
+            lua_pushinteger(L, static_cast<lua_Integer>(progress->counter));
         }
         else
         {

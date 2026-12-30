@@ -10,6 +10,7 @@
 #include "Chat.h"
 #include "GameTime.h"
 #include "GossipDef.h"
+#include "PlayerMovementMgr.h"
 
 /***
  * Inherits all methods from: [Object], [WorldObject], [Unit]
@@ -2271,7 +2272,7 @@ namespace LuaPlayer
     {
         Unit* summoner = ALE::CHECKOBJ<Unit>(L, 2);
 
-        player->SetSummonPoint(summoner);
+        player->GetMovementMgr().SetSummonPoint(summoner);
 
         WorldPacket data(SMSG_SUMMON_REQUEST, 8 + 4 + 4);
         data << summoner->GET_GUID();
@@ -3301,7 +3302,7 @@ namespace LuaPlayer
             player->m_taxi.ClearTaxiDestinations();
         }
 
-        ALE::Push(L, player->TeleportTo(mapId, x, y, z, o));
+        ALE::Push(L, player->GetMovementMgr().TeleportTo(mapId, x, y, z, o));
         return 1;
     }
 
@@ -4244,7 +4245,7 @@ namespace LuaPlayer
             player->m_taxi.ClearTaxiDestinations();
         }
 
-        player->TeleportTo(game_tele->mapId, game_tele->position_x, game_tele->position_y, game_tele->position_z, game_tele->orientation);
+        player->GetMovementMgr().TeleportTo(game_tele->mapId, game_tele->position_x, game_tele->position_y, game_tele->position_z, game_tele->orientation);
         return 0;
     }
 
@@ -4870,7 +4871,7 @@ namespace LuaPlayer
      */
     int CanTeleport(lua_State* L, Player* player)
     {
-        ALE::Push(L, player->CanTeleport());
+        ALE::Push(L, player->GetMovementMgr().CanTeleport());
         return 1;
     }
 
@@ -4894,7 +4895,7 @@ namespace LuaPlayer
     int SetCanTeleport(lua_State* L, Player* player)
     {
         bool canTeleport = ALE::CHECKVAL<bool>(L, 2);
-        player->SetCanTeleport(canTeleport);
+        player->GetMovementMgr().SetCanTeleport(canTeleport);
         return 0;
     }
 

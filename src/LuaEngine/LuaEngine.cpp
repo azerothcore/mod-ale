@@ -852,8 +852,13 @@ bool ALE::ExecuteCall(int params, int res)
     // Check function type
     if (!lua_isfunction(L, base))
     {
-        ALE_LOG_ERROR("[ALE]: Cannot execute call: registered value is {}, not a function.", luaL_tolstring(L, base, NULL));
-        ASSERT(false); // stack probably corrupt
+        // Log, drop the call and leave the stack consistent with the error path below (nils for results)
+        // instead of crashing the worldserver via ASSERT(false).
+        ALE_LOG_ERROR("[ALE]: Cannot execute call: registered value is {}, not a function. Call skipped.", luaL_tolstring(L, base, NULL));
+        lua_settop(L, base - 1);
+        for (int i = 0; i < res; ++i)
+            lua_pushnil(L);
+        return false;
     }
 
     bool usetrace = ALEConfig::GetInstance().IsTraceBackEnabled();

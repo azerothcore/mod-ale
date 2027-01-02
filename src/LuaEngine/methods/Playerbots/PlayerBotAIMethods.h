@@ -1155,17 +1155,6 @@ namespace LuaPlayerBotAI
     }
 
     /**
-     * Returns the ammo the bot would use, or `nil`.
-     *
-     * @return [Item] ammo
-     */
-    int FindAmmo(lua_State* L, PlayerbotAI* botAI)
-    {
-        ALE::Push(L, botAI->FindAmmo());
-        return 1;
-    }
-
-    /**
      * Returns the bandage the bot would use, or `nil`.
      *
      * @return [Item] bandage
@@ -1927,7 +1916,7 @@ namespace LuaPlayerBotAI
         SpellInfo const* spellInfo = ALE::CHECKOBJ<SpellInfo>(L, 2);
         uint32 dispelType = ALE::CHECKVAL<uint32>(L, 3);
 
-        ALE::Push(L, botAI->canDispel(spellInfo, dispelType));
+        ALE::Push(L, spellInfo->Dispel == dispelType && botAI->canDispel(spellInfo));
         return 1;
     }
 

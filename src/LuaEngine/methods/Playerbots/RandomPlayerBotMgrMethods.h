@@ -590,22 +590,6 @@ namespace LuaRandomPlayerBotMgr
     }
 
     /**
-     * Returns `true` if the given account is of the given playerbot account type.
-     *
-     * @param uint32 accountId
-     * @param uint8 accountType
-     * @return bool isAccountType
-     */
-    int IsAccountType(lua_State* L, RandomPlayerbotMgr* mgr)
-    {
-        uint32 accountId = ALE::CHECKVAL<uint32>(L, 2);
-        uint8 accountType = ALE::CHECKVAL<uint8>(L, 3);
-
-        ALE::Push(L, mgr->IsAccountType(accountId, accountType));
-        return 1;
-    }
-
-    /**
      * Assigns the playerbot account types to every bot account.
      */
     int AssignAccountTypes(lua_State* /*L*/, RandomPlayerbotMgr* mgr)
